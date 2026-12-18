@@ -2,7 +2,7 @@
 
 ## External Lean Barriers
 
-None. All 10 of 10 compared statements in `Challenge.lean` / `Solution.lean` / `comparator.json` (3 main theorems and 7 supporting statements) are proved unconditionally in pure-kernel Lean 4.35 (`0 sorry` outside `Challenge.lean`, `0 native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero umbrella imports). Note that minimality of length `6` across all shorter sets relies on Konieczny's external Theorem C for `2 <= ell <= 5` (plus the degenerate `ell <= 1` cases) outside the 10 Lean declarations.
+None. All 10 of 10 compared theorems in `Challenge.lean` / `Solution.lean` / `comparator.json` are proved unconditionally in pure-kernel Lean 4.35 (`0 sorry` outside `Challenge.lean`, `0 native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero umbrella imports). Note that minimality of length `6` across all shorter sets relies on Konieczny's external Theorem C for `2 <= ell <= 5` (plus the degenerate `ell <= 1` cases) outside the 10 Lean declarations.
 
 ## Literature Verification Scope
 

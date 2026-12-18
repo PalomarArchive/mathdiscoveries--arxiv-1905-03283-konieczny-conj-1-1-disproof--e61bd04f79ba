@@ -9,7 +9,7 @@ For a finite set `A` of binary words beginning and ending with `1`, let `a_A(n) 
 We exhibit the explicit 12-word counterexample pattern set of maximum length `6`:
 `witnessA = 1{0,1}^3 1 ∪ 1{0,1}10{0,1}1` (8 length-5 words and 4 of the 16 length-6 words in `1{0,1}^4 1`, omitting `100001`).
 
-All 10 compared declarations in `Challenge.lean` / `Solution.lean` / `comparator.json` (3 main theorems and 7 supporting statements) are proved unconditionally in `KoniecznyDisproof/Basic.lean`:
+All 10 compared theorems in `Challenge.lean` / `Solution.lean` / `comparator.json` are proved unconditionally in `KoniecznyDisproof/Basic.lean`:
 1. `witnessA_card`: `witnessA.card = 12`
 2. `witnessA_beginsEndsWithOne`: every word in `witnessA` is over `{0, 1}` and begins and ends with `1`
 3. `witnessA_maxLen`: `maxLen witnessA = 6`
@@ -27,7 +27,7 @@ All 10 compared declarations in `Challenge.lean` / `Solution.lean` / `comparator
 - `KoniecznyDisproof/Defs.lean`: core definitions matching `Challenge.lean` verbatim.
 - `KoniecznyDisproof/Basic.lean`: complete pure-kernel proofs of all 10 compared theorems.
 - `KoniecznyDisproof/Sanity.lean`: standalone affirmative and negative tests covering all 16 definitions plus 4 required hypothesis-satisfiability witnesses and 2 additional universal-binder witnesses.
-- `KoniecznyDisproof/Verify.lean`: `#print axioms` audit over all 10 public proved theorems in `KoniecznyDisproof`.
+- `KoniecznyDisproof/Verify.lean`: `#print axioms` audit over the 10 compared theorems in `KoniecznyDisproof`.
 - `Solution.lean` and `comparator.json`: Palomar Comparator entrypoint and comparison manifest.
 
 ## Build and Verification Commands
