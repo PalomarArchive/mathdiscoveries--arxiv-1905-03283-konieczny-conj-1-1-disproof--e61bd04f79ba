@@ -1,0 +1,185 @@
+{
+  "schema_version": 2,
+  "target": "KoniecznyDisproof",
+  "spec_module": "Challenge",
+  "sources_sha256": "bcf90f70571d82ad51cbd1412d67a4b1c01160b37853e0e0a6efe6a4da75f350",
+  "spec_sha256": "e8180e9005867f97f44ae17c16ba89339a9ecd12dd8118c897a97c507fb317c3",
+  "scope": {
+    "axiom_reports": 10,
+    "specification_definitions": 16,
+    "compared_theorems": 10,
+    "supporting": 0,
+    "note": "axiom_reports counts only the 10 explicitly listed standalone #print axioms queries in KoniecznyDisproof/Verify.lean. It excludes Sanity.lean, definitions and compiler-generated auxiliaries such as *.eq_1 and is not a count of all public library declarations. The four supporting ledger claims are included in the ten compared theorems."
+  },
+  "external_hypotheses": [],
+  "discipline": "pure-math",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "The explicit counterexample pattern set `witnessA = 1{0,1}^3 1 ∪ 1{0,1}10{0,1}1` has cardinality 12.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "KoniecznyDisproof.witnessA_card",
+      "lean_statement_sha256": "da1922e15bff296af4ce9a977c733f5e492a2480d59675f8033aac9e187a9bb7",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "Every word in `witnessA` is a binary word over `{0, 1}` that begins with `1` and ends with `1`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "KoniecznyDisproof.witnessA_beginsEndsWithOne",
+      "lean_statement_sha256": "3932a38a42ccfdae35efde27668e7b7ed40d49018e883472eb7f82d3240603a9",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "KoniecznyDisproof.Sanity.witnessA_beginsEndsWithOne_nonvacuous"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "The maximum word length of `witnessA` equals 6.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "KoniecznyDisproof.witnessA_maxLen",
+      "lean_statement_sha256": "8807ed75bfaf537e1d93e8f93ac20e11d4bf85aebb59b71f6fe9e33360c8486d",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "The set `witnessA` does not contain every word in `1{0,1}^4 1` (for example, `100001 ∉ witnessA`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "KoniecznyDisproof.witnessA_not_containsAll",
+      "lean_statement_sha256": "ca41bc975d006706a544a25cd0e6e8a88a6e5b6c6424159e302365c3e43b251c",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "For every `n ∈ ℕ`, the binary pattern sequence `a = patternSeq witnessA` satisfies the even-step dilation invariance `a(2n) = a(n)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "KoniecznyDisproof.patternSeq_witnessA_even",
+      "lean_statement_sha256": "4c25187b7905964ab344ead7c376a6bb5eb9ceeba921a43be556ec126170880b",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "For every `n ∈ ℕ`, the binary pattern sequence `a = patternSeq witnessA` satisfies the 32-periodic odd-step multiplier recurrence `a(2n + 1) = eps(n) a(n)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "KoniecznyDisproof.patternSeq_witnessA_odd",
+      "lean_statement_sha256": "e21923d291dfdcc68cb0bec7ed09c46c80789dafc0f319fac240708279aff78b",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C7",
+      "informal_statement": "For every shift `m ∈ ℕ` and every residue `r < 32`, the residue-class correlation averages `(1 / N) ∑_{k < N} a(32k + r) a(32k + r + m)` of `a = patternSeq witnessA` converge as `N → ∞` to `limVal(m, r)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "KoniecznyDisproof.witnessA_resSum_tendsto",
+      "lean_statement_sha256": "bc6a704288a5edd51d3c99967bde8213144f991be1989c2bddb0cf3a993d6a73",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "KoniecznyDisproof.Sanity.witnessA_resSum_tendsto_nonvacuous"
+    },
+    {
+      "claim_id": "C8",
+      "informal_statement": "For every shift `m ≥ 1`, the sum of the 32 residue-class correlation limits satisfies `∑_{r = 0}^{31} limVal(m, r) = 0`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "KoniecznyDisproof.limVal_sum_zero",
+      "lean_statement_sha256": "a19354cb57e2d1e012c8bbce79d7802e13987c5717a5c836fa1c8deb11b82f95",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "KoniecznyDisproof.Sanity.limVal_sum_zero_nonvacuous"
+    },
+    {
+      "claim_id": "C9",
+      "informal_statement": "The binary pattern sequence `patternSeq witnessA` is noncorrelated, i.e., `lim_{N → ∞} (1 / N) ∑_{n < N} a(n) a(n + m) = 0` for every integer `m ≥ 1`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "KoniecznyDisproof.witnessA_noncorrelated",
+      "lean_statement_sha256": "0609e1793a1b40bc092ad532baefa1d9450b62eb137d35c557233694c4940d3c",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "KoniecznyDisproof.Sanity.witnessA_noncorrelated_nonvacuous"
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "Konieczny's Conjecture 1.1 (`arXiv:1905.03283v3`) is false: it is not the case that for every finite set `A` of binary patterns beginning and ending with `1`, if `patternSeq A` is noncorrelated then `maxLen A ≥ 2` and `1{0,1}^{maxLen A - 2} 1 ⊆ A`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "KoniecznyDisproof.not_conjecture_1_1",
+      "lean_statement_sha256": "749b298b04e7cdd25964900a6ec844df3eab804f4f916079b3093c55b6bbdf08",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "KoniecznyDisproof.ContainsAllOneStarOne",
+      "kind": "nat_truncating_sub",
+      "justification": "The interior length is ℓ − 2 in ℕ. At ℓ = 6 it is 4. At ℓ = 2 the empty interior correctly gives [1,1]. For ℓ < 2 truncation would also demand [1,1], but the conjunction in not_conjecture_1_1 already fails its separate 2 ≤ maxLen A conjunct there, independently of membership."
+    },
+    {
+      "declaration": "KoniecznyDisproof.Noncorrelated",
+      "kind": "division_operator",
+      "justification": "The denominator is the real cast of N. At N = 0 both the totalized reciprocal and the empty sum are zero. Eventually N ≥ 1 at Filter.atTop on ℕ, so the cast is positive and the product is the usual real mean. Tendsto depends only on that eventual tail for each fixed m ≥ 1."
+    },
+    {
+      "declaration": "KoniecznyDisproof.bitsLE",
+      "kind": "division_operator",
+      "justification": "By bitsLE.eq_1 zero fuel returns []. By bitsLE.eq_2 a positive fuel step stops on x = 0 and otherwise emits x % 2 and recurses on x / 2 in ℕ. The divisor 2 is positive and x = 2 * (x / 2) + x % 2. For x > 0, x / 2 < x, so x ≤ fuel + 1 implies x / 2 ≤ fuel. Starting with bitsLE n n in binExpansion, fuel cannot run out while the argument is positive."
+    },
+    {
+      "declaration": "KoniecznyDisproof.epsBitVal",
+      "kind": "division_operator",
+      "justification": "With x = r % 32 in ℕ, the divisors 8, 16, 4 and 2 are positive powers of two. Natural division floors each quotient, shifting right by 3, 4, 2 and 1 places respectively before the parity tests. No division by zero occurs."
+    },
+    {
+      "declaration": "KoniecznyDisproof.epsBitVal",
+      "kind": "modulo_operator",
+      "justification": "The natural remainder r % 32 lies in [0,32) and is unchanged by adding 32. Each quotient modulo 2 selects its low bit. The final % 2 reduces the sum of a bit and the product of bits to parity. Both moduli are positive, so epsBitVal is always 0 or 1."
+    },
+    {
+      "declaration": "KoniecznyDisproof.epsBitVal",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtrahend (x / 2) % 2 is a natural strictly below 2. It is at most 1, so 1 minus that bit is its exact complement, including at equality. Truncation cannot change the result."
+    },
+    {
+      "declaration": "KoniecznyDisproof.limValInt",
+      "kind": "division_operator",
+      "justification": "In the m = 1 branch r % 2 = 0 makes both natural halves r / 2 exact, with 16 added after halving in the second argument. Each epsInt is ±1 in ℤ, so their sum is −2, 0 or 2. Integer division by positive 2 is exact even for −2. The later real cast in limVal therefore gives the real half-sum."
+    },
+    {
+      "declaration": "KoniecznyDisproof.limValInt",
+      "kind": "modulo_operator",
+      "justification": "For m = 1, r % 2 in ℕ has positive modulus and tests exactly for even r. The odd branch compares r itself with 9 and 25. The m = 3 branch likewise tests 8 and 24 directly. The limit theorem requires r < 32 and limVal_sum_zero uses range 32, so no reduction of larger representatives is needed."
+    },
+    {
+      "declaration": "KoniecznyDisproof.maxLen",
+      "kind": "junk_value_api",
+      "justification": "Finset.sup List.length in ℕ is the attained maximum on a nonempty set. witnessA_card supplies nonemptiness. The empty supremum is 0, but Sanity.sanity_neg_noncorrelated_empty excludes ∅ from the two premises together in not_conjecture_1_1. Its empty exponent sum gives constant 1 and hence shift-one means eventually equal to 1."
+    },
+    {
+      "declaration": "KoniecznyDisproof.patternCount",
+      "kind": "nat_truncating_sub",
+      "justification": "BeginsEndsWithOne requires v.head? = some 1 for each member, forcing v.length ≥ 1. This holds for witnessA by witnessA_beginsEndsWithOne and is a premise for general A. Thus v.length − 1 is exact, including zero padding for a singleton. On [] subtraction saturates at zero and factorCount counts every suffix, a case excluded for all eligible members."
+    },
+    {
+      "declaration": "KoniecznyDisproof.witnessA_resSum_tendsto",
+      "kind": "division_operator",
+      "justification": "For fixed m and r < 32, resSum has N terms from Finset.range N. The typed factor is 1 / (↑N : ℝ), so for N ≥ 1 each sum is divided by its positive term count in ℝ. At N = 0 the reciprocal and sum are zero. Filter.atTop eventually excludes that input, leaving the limit at nhds (limVal m r) unchanged."
+    }
+  ]
+}

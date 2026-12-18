@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KoniecznyDisproof.witnessA_card",
+    "KoniecznyDisproof.witnessA_beginsEndsWithOne",
+    "KoniecznyDisproof.witnessA_maxLen",
+    "KoniecznyDisproof.witnessA_not_containsAll",
+    "KoniecznyDisproof.patternSeq_witnessA_even",
+    "KoniecznyDisproof.patternSeq_witnessA_odd",
+    "KoniecznyDisproof.witnessA_resSum_tendsto",
+    "KoniecznyDisproof.limVal_sum_zero",
+    "KoniecznyDisproof.witnessA_noncorrelated",
+    "KoniecznyDisproof.not_conjecture_1_1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.BeginsEndsWithOne",
+      "type": "Finset (List ℕ) → Prop",
+      "value": "fun (A : Finset (List ℕ)) => ∀ v ∈ A, (∀ d ∈ v, d < 2) ∧ v.head? = some 1 ∧ v.getLast? = some 1"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.ContainsAllOneStarOne",
+      "type": "Finset (List ℕ) → ℕ → Prop",
+      "value": "fun (A : Finset (List ℕ)) (ℓ : ℕ) => ∀ (u : List ℕ), u.length = ℓ - 2 → (∀ d ∈ u, d < 2) → 1 :: u ++ [1] ∈ A"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "KoniecznyDisproof.Noncorrelated",
+      "type": "(ℕ → ℝ) → Prop",
+      "value": "fun (a : ℕ → ℝ) =>\n  ∀ (m : ℕ),\n    1 ≤ m → Filter.Tendsto (fun (N : ℕ) => 1 / ↑N * ∑ n ∈ Finset.range N, a n * a (n + m)) Filter.atTop (nhds 0)",
+      "value_typed": "fun (a : ℕ → ℝ) =>\n  ∀ (m : ℕ),\n    1 ≤ m → Filter.Tendsto (fun (N : ℕ) => 1 / (↑N : ℝ) * ∑ n ∈ Finset.range N, a n * a (n + m)) Filter.atTop (nhds 0)"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.binExpansion",
+      "type": "ℕ → List ℕ",
+      "value": "fun (n : ℕ) => (KoniecznyDisproof.bitsLE n n).reverse"
+    },
+    {
+      "equations": [
+        {
+          "name": "KoniecznyDisproof.bitsLE.eq_1",
+          "statement": "∀ (x : ℕ), KoniecznyDisproof.bitsLE 0 x = []"
+        },
+        {
+          "name": "KoniecznyDisproof.bitsLE.eq_2",
+          "statement": "∀ (x fuel : ℕ), KoniecznyDisproof.bitsLE fuel.succ x = if x = 0 then [] else x % 2 :: KoniecznyDisproof.bitsLE fuel (x / 2)"
+        }
+      ],
+      "kind": "def",
+      "name": "KoniecznyDisproof.bitsLE",
+      "type": "ℕ → ℕ → List ℕ",
+      "value": "fun (x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → List ℕ) x KoniecznyDisproof.bitsLE._f x_1"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "KoniecznyDisproof.eps",
+      "type": "ℕ → ℝ",
+      "value": "fun (r : ℕ) => ↑(KoniecznyDisproof.epsInt r)",
+      "value_typed": "fun (r : ℕ) => (↑(KoniecznyDisproof.epsInt r) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.epsBitVal",
+      "type": "ℕ → ℕ",
+      "value": "fun (r : ℕ) =>\n  have x := r % 32;\n  (x / 8 % 2 + x / 16 % 2 * (x / 4 % 2) * (1 - x / 2 % 2)) % 2"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.epsInt",
+      "type": "ℕ → ℤ",
+      "value": "fun (r : ℕ) => if KoniecznyDisproof.epsBitVal r = 1 then -1 else 1"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.factorCount",
+      "type": "List ℕ → List ℕ → ℕ",
+      "value": "fun (v w : List ℕ) => List.countP (fun (t : List ℕ) => v.isPrefixOf t) w.tails"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "KoniecznyDisproof.limVal",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (m r : ℕ) => ↑(KoniecznyDisproof.limValInt m r)",
+      "value_typed": "fun (m r : ℕ) => (↑(KoniecznyDisproof.limValInt m r) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.limValInt",
+      "type": "ℕ → ℕ → ℤ",
+      "value": "fun (m r : ℕ) =>\n  match m with\n  | 0 => 1\n  | 1 =>\n    if r % 2 = 0 then (KoniecznyDisproof.epsInt (r / 2) + KoniecznyDisproof.epsInt (r / 2 + 16)) / 2\n    else if r = 9 then 1 else if r = 25 then -1 else 0\n  | 3 => if r = 8 then 1 else if r = 24 then -1 else 0\n  | x => 0"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.maxLen",
+      "type": "Finset (List ℕ) → ℕ",
+      "value": "fun (A : Finset (List ℕ)) => A.sup List.length"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.patternCount",
+      "type": "List ℕ → ℕ → ℕ",
+      "value": "fun (v : List ℕ) (n : ℕ) =>\n  KoniecznyDisproof.factorCount v (List.replicate (v.length - 1) 0 ++ KoniecznyDisproof.binExpansion n)"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.patternSeq",
+      "type": "Finset (List ℕ) → ℕ → ℝ",
+      "value": "fun (A : Finset (List ℕ)) (n : ℕ) => (-1) ^ ∑ v ∈ A, KoniecznyDisproof.patternCount v n"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.resSum",
+      "type": "(ℕ → ℝ) → ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (a : ℕ → ℝ) (m r N : ℕ) => ∑ k ∈ Finset.range N, a (32 * k + r) * a (32 * k + r + m)"
+    },
+    {
+      "kind": "def",
+      "name": "KoniecznyDisproof.witnessA",
+      "type": "Finset (List ℕ)",
+      "value": "{[1, 0, 0, 0, 1], [1, 0, 0, 1, 1], [1, 0, 1, 0, 1], [1, 0, 1, 1, 1], [1, 1, 0, 0, 1], [1, 1, 0, 1, 1], [1, 1, 1, 0, 1],\n  [1, 1, 1, 1, 1], [1, 0, 1, 0, 0, 1], [1, 0, 1, 0, 1, 1], [1, 1, 1, 0, 0, 1], [1, 1, 1, 0, 1, 1]}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "KoniecznyDisproof.ContainsAllOneStarOne",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "KoniecznyDisproof.Noncorrelated",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "KoniecznyDisproof.epsBitVal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "KoniecznyDisproof.epsBitVal",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "KoniecznyDisproof.epsBitVal",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "KoniecznyDisproof.limValInt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "KoniecznyDisproof.limValInt",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "KoniecznyDisproof.maxLen",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "KoniecznyDisproof.patternCount",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "KoniecznyDisproof.witnessA_resSum_tendsto",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "KoniecznyDisproof.limVal_sum_zero",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∑ r ∈ Finset.range 32, KoniecznyDisproof.limVal m r = 0",
+      "statement_sha256": "a19354cb57e2d1e012c8bbce79d7802e13987c5717a5c836fa1c8deb11b82f95"
+    },
+    {
+      "name": "KoniecznyDisproof.not_conjecture_1_1",
+      "statement": "¬∀ (A : Finset (List ℕ)), KoniecznyDisproof.BeginsEndsWithOne A → KoniecznyDisproof.Noncorrelated (KoniecznyDisproof.patternSeq A) → 2 ≤ KoniecznyDisproof.maxLen A ∧ KoniecznyDisproof.ContainsAllOneStarOne A (KoniecznyDisproof.maxLen A)",
+      "statement_sha256": "749b298b04e7cdd25964900a6ec844df3eab804f4f916079b3093c55b6bbdf08"
+    },
+    {
+      "name": "KoniecznyDisproof.patternSeq_witnessA_even",
+      "statement": "∀ (n : ℕ), KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA (2 * n) = KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA n",
+      "statement_sha256": "4c25187b7905964ab344ead7c376a6bb5eb9ceeba921a43be556ec126170880b"
+    },
+    {
+      "name": "KoniecznyDisproof.patternSeq_witnessA_odd",
+      "statement": "∀ (n : ℕ), KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA (2 * n + 1) = KoniecznyDisproof.eps n * KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA n",
+      "statement_sha256": "e21923d291dfdcc68cb0bec7ed09c46c80789dafc0f319fac240708279aff78b"
+    },
+    {
+      "name": "KoniecznyDisproof.witnessA_beginsEndsWithOne",
+      "statement": "KoniecznyDisproof.BeginsEndsWithOne KoniecznyDisproof.witnessA",
+      "statement_sha256": "3932a38a42ccfdae35efde27668e7b7ed40d49018e883472eb7f82d3240603a9"
+    },
+    {
+      "name": "KoniecznyDisproof.witnessA_card",
+      "statement": "KoniecznyDisproof.witnessA.card = 12",
+      "statement_sha256": "da1922e15bff296af4ce9a977c733f5e492a2480d59675f8033aac9e187a9bb7"
+    },
+    {
+      "name": "KoniecznyDisproof.witnessA_maxLen",
+      "statement": "KoniecznyDisproof.maxLen KoniecznyDisproof.witnessA = 6",
+      "statement_sha256": "8807ed75bfaf537e1d93e8f93ac20e11d4bf85aebb59b71f6fe9e33360c8486d"
+    },
+    {
+      "name": "KoniecznyDisproof.witnessA_noncorrelated",
+      "statement": "KoniecznyDisproof.Noncorrelated (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA)",
+      "statement_sha256": "0609e1793a1b40bc092ad532baefa1d9450b62eb137d35c557233694c4940d3c"
+    },
+    {
+      "name": "KoniecznyDisproof.witnessA_not_containsAll",
+      "statement": "¬KoniecznyDisproof.ContainsAllOneStarOne KoniecznyDisproof.witnessA 6",
+      "statement_sha256": "ca41bc975d006706a544a25cd0e6e8a88a6e5b6c6424159e302365c3e43b251c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "KoniecznyDisproof.witnessA_resSum_tendsto",
+      "statement": "∀ (m r : ℕ), r < 32 → Filter.Tendsto (fun (N : ℕ) => 1 / ↑N * KoniecznyDisproof.resSum (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA) m r N) Filter.atTop (nhds (KoniecznyDisproof.limVal m r))",
+      "statement_sha256": "bc6a704288a5edd51d3c99967bde8213144f991be1989c2bddb0cf3a993d6a73",
+      "statement_typed": "∀ (m r : ℕ), r < 32 → Filter.Tendsto (fun (N : ℕ) => 1 / (↑N : ℝ) * KoniecznyDisproof.resSum (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA) m r N) Filter.atTop (nhds (KoniecznyDisproof.limVal m r))"
+    }
+  ]
+}

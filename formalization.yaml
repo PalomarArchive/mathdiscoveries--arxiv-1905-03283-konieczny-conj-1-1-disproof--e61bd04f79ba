@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Length-6 Counterexample to Konieczny's Conjecture 1.1 on Noncorrelated Binary Pattern Sequences"
+  description: "Pure-kernel Lean 4.35 + Mathlib formalization refuting Conjecture 1.1 of Jakub Konieczny (arXiv:1905.03283v3) on noncorrelated binary pattern sequences, proving all 10 of 10 compared statements (3 main theorems and 7 supporting statements) unconditionally (zero sorry in the proved library, zero native_decide, standard axioms only). For a finite set A of binary words beginning and ending with 1, let a_A(n) = (-1)^{sum_{v in A} #(v, n)} count overlapping occurrences of v in 0^{|v|-1} (n)_2. Conjecture 1.1 proposed that whenever a_A has vanishing shift correlations at every positive lag, A must contain all words of the form 1{0,1}^{ell-2}1 where ell = max_{v in A} |v|. We exhibit the explicit 12-word length-6 pattern set witnessA = 1{0,1}^3 1 union 1{0,1}10{0,1}1 (omitting 100001), establish its binary recurrences a(2n) = a(n) and a(2n+1) = eps(n) a(n), evaluate all 32 residue-class correlation limits explicitly, and prove every positive-lag correlation vanishes. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1905-03283-konieczny-conj-1-1-disproof"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B85", "11A63", "68R15"]
+
+sources:
+  - title: "A Length-6 Counterexample to Konieczny's Conjecture 1.1 on Noncorrelated Binary Pattern Sequences"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-1905-03283-konieczny-conj-1-1-disproof"
+    type: paper
+    location: "https://mathdiscoveries.org/results/arxiv-1905-03283-konieczny-conj-1-1-disproof"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research finding. All 10 compared statements (3 main theorems and 7 supporting statements, 10 of 10 claims, zero external Lean barriers) are proved unconditionally in pure-kernel Lean 4.35. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Algorithmic classification of noncorrelated binary pattern sequences"
+    authors:
+      - "Jakub Konieczny"
+    id: "arxiv:1905.03283"
+    type: paper
+    location: "https://arxiv.org/abs/1905.03283"
+    relationship: background
+    note: "Open-access preprint arXiv:1905.03283v3 (22 August 2021), read in full text; Section 2.1 defines #(v, n) and a_A(n), Introduction eq. (2) defines noncorrelated sequences, Theorem C verifies the converse for ell <= 5, and Conjecture 1.1 (p. 3) is the conjecture refuted here. Published in Journal of Number Theory 223 (2021), 229-254 (doi:10.1016/j.jnt.2020.10.008, paywalled publisher PDF not accessed). Google Scholar reports a third citation of Konieczny (2021) beyond Zheng-Peng-Kamae (2021) and Li (2024) that could not be retrieved from public search interfaces."
+  - title: "Spectral properties of pattern sequences of general degrees"
+    authors:
+      - "Yu Zheng"
+      - "Li Peng"
+      - "Teturo Kamae"
+    id: "doi:10.1088/1361-6544/abe91a"
+    type: paper
+    location: "https://doi.org/10.1088/1361-6544/abe91a"
+    relationship: background
+    note: "Nonlinearity 34(5) (2021), 3411-3428 (Zbl 1480.11032), read in full text; Theorem 4(b) and Remark 5 (p. 3414) reprove only Konieczny's sufficiency condition for general-degree pattern sequences and do not address necessity or Conjecture 1.1."
+  - title: "Characterization of noncorrelated pattern sequences and correlation dimensions"
+    authors:
+      - "Yu Zheng"
+      - "Li Peng"
+      - "Teturo Kamae"
+    id: "doi:10.3934/dcds.2018223"
+    type: paper
+    location: "https://doi.org/10.3934/dcds.2018223"
+    relationship: background
+    note: "Discrete Contin. Dyn. Syst. 38(10) (2018), 5085-5103; metadata verified (full text not retrieved); background classification of noncorrelated binary pattern sequences of degree at most 3."
+  - title: "On the Orthogonality of Generalized Pattern Sequences"
+    authors:
+      - "Shuo Li"
+    id: "arxiv:2406.16411"
+    type: paper
+    location: "https://arxiv.org/abs/2406.16411"
+    relationship: background
+    note: "arXiv:2406.16411v1 (GASCom 2024, EPTCS 403, 139-144, doi:10.4204/EPTCS.403.29), read in full text; cites Konieczny (2021) as background and studies orthogonality and single-sequence means."
+  - title: "Pseudorandom sequences derived from automatic sequences"
+    authors:
+      - "László Mérai"
+      - "Arne Winterhof"
+    id: "arxiv:2105.03086"
+    type: paper
+    location: "https://arxiv.org/abs/2105.03086"
+    relationship: background
+    note: "arXiv:2105.03086v1 (Cryptogr. Commun. 14, 2022, 783-815), read in full text; survey of pseudorandomness measures for automatic and binary pattern sequences."
+  - title: "Runs, Squares, Palindromes, and Unbordered Factors of a Family of Binary Pattern Sequences with the All-One Pattern"
+    authors:
+      - "Russell Jay Hendel"
+    id: "arxiv:2505.20547"
+    type: paper
+    location: "https://arxiv.org/abs/2505.20547"
+    relationship: background
+    note: "arXiv:2505.20547v5 (2025), read in full text; background on word-combinatorial statistics of binary pattern sequences with all-one patterns."
+  - title: "Finding automatic sequences with few correlations"
+    authors:
+      - "Vincent Jugé"
+      - "Irène Marcovici"
+    id: "doi:10.2478/puma-2022-0012"
+    type: paper
+    location: "https://doi.org/10.2478/puma-2022-0012"
+    relationship: background
+    note: "Pure Mathematics and Applications 30(1) (2022), 75-81 (Zbl 1524.68249, HAL hal-04323443); metadata and abstract verified without full-text retrieval (publisher access/robots limits); related study of low-correlation binary block-additive automatic sequences."
+  - title: "Finding automatic sequences with few correlations"
+    authors:
+      - "Vincent Jugé"
+      - "Irène Marcovici"
+    id: "doi:10.1051/ita/2024008"
+    type: paper
+    location: "https://doi.org/10.1051/ita/2024008"
+    relationship: background
+    note: "RAIRO - Theoretical Informatics and Applications 58 (2024), 10 (zbMATH 7833155, HAL hal-04522641); metadata and abstract verified without full-text retrieval (publisher access/robots limits); reports a correlation classification of binary block-additive sequences through rank r <= 5 without establishing anticipation, while exact rank-to-length conventions remain unverified from full text."
+  - title: "Generalized Rudin-Shapiro sequences"
+    authors:
+      - "Jean-Paul Allouche"
+      - "Pierre Liardet"
+    id: "doi:10.4064/aa-60-1-1-27"
+    type: paper
+    location: "https://doi.org/10.4064/aa-60-1-1-27"
+    relationship: background
+    note: "Acta Arithmetica 60(1) (1991), 1-27; metadata verified (full text not retrieved); classical background on Rudin-Shapiro and binary pattern sequences."
+  - title: "Automatic Sequences: Theory, Applications, Generalizations"
+    authors:
+      - "Jean-Paul Allouche"
+      - "Jeffrey Shallit"
+    id: "doi:10.1017/CBO9780511546563"
+    type: book
+    location: "https://doi.org/10.1017/CBO9780511546563"
+    relationship: background
+    note: "Cambridge University Press, 2003; metadata verified (print monograph not read in full); standard reference for automatic sequences, Thue-Morse, and Rudin-Shapiro."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4.35 + Mathlib formalization refuting Conjecture 1.1 of Jakub Konieczny (arXiv:1905.03283v3) via the explicit 12-word length-6 counterexample witnessA = 1{0,1}^3 1 union 1{0,1}10{0,1}1, proving all 10 of 10 compared statements (3 main theorems and 7 supporting statements) in comparator.json (zero external Lean barriers; KoniecznyDisproof/Verify.lean checks axioms on all 10 public proved declarations in KoniecznyDisproof; KoniecznyDisproof/Sanity.lean provides 4 required hypothesis-satisfiability witnesses, 2 additional universal-binder witnesses, and 32 affirmative and negative tests covering all 16 specification definitions; Solution.lean and the proved library use zero sorry, zero native_decide, and standard axioms {propext, Classical.choice, Quot.sound} only, while Challenge.lean holds the 10 intentional Palomar Comparator sorry placeholders)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with Lean 4.35.0 kernel checking (lake build and KoniecznyDisproof/Verify.lean axiom checks on Solution.lean and the proved library, while Challenge.lean holds Palomar Comparator sorry placeholders; mechanical Palomar Comparator verification runs in the Palomar submission pipeline after submission); raw prompt and session transcripts are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "Statement-first pure-kernel Lean 4.35 + Mathlib formalization; raw prompt transcripts and session logs are not archived in this repository."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author handled problem selection, workflow operation, and release curation without manually authoring or refereeing the proofs; AI systems handled counterexample discovery, Lean 4 formalization, and automated statement-fidelity checking documented in KoniecznyDisproof/fidelity.json, while the Lean 4.35.0 kernel (via lake build and KoniecznyDisproof/Verify.lean) performed mechanical proof checking (with Palomar Comparator verification running after submission). Raw prompt and session transcripts are unrecorded in this archive. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None. All 10 of 10 compared theorems are proved unconditionally in pure-kernel Lean 4.35 with zero external Lean barriers."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "An automated statement-fidelity assessment examines all 10 compared formal theorem statements, all 16 project-local specification definitions in Challenge.lean, and the Sanity.lean tests (hypothesis-satisfiability witnesses plus affirmative and negative tests covering every definition), mapping and comparing the formal statements against the companion informal mathematical statements in KoniecznyDisproof/fidelity.json. Mechanically, the Lean 4.35.0 kernel (lake build and KoniecznyDisproof/Verify.lean covering all 10 public proved theorems) verifies zero sorry in Solution.lean and the proved library, zero native_decide, and standard axioms only. Mechanical Palomar Comparator verification and automated editorial review run in the Palomar submission pipeline after submission. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "KoniecznyDisproof"
+  theorems:
+    - name: "witnessA_card"
+      informal: "The explicit counterexample pattern set witnessA = 1{0,1}^3 1 union 1{0,1}10{0,1}1 has cardinality 12."
+    - name: "witnessA_beginsEndsWithOne"
+      informal: "Every word in witnessA is a binary word over {0, 1} beginning and ending with 1."
+    - name: "witnessA_maxLen"
+      informal: "The maximum word length of witnessA equals 6."
+    - name: "witnessA_not_containsAll"
+      informal: "The set witnessA does not contain every word in 1{0,1}^4 1."
+    - name: "patternSeq_witnessA_even"
+      informal: "For every natural number n, patternSeq witnessA (2 * n) = patternSeq witnessA n."
+    - name: "patternSeq_witnessA_odd"
+      informal: "For every natural number n, patternSeq witnessA (2 * n + 1) = eps n * patternSeq witnessA n."
+    - name: "witnessA_resSum_tendsto"
+      informal: "For every shift m and every residue r < 32, the residue-class correlation averages (1 / N) sum_{k < N} a(32k + r) a(32k + r + m) converge to limVal m r."
+    - name: "limVal_sum_zero"
+      informal: "For every shift m >= 1, the 32 residue-class correlation limits limVal m r sum to 0."
+    - name: "witnessA_noncorrelated"
+      informal: "The binary pattern sequence patternSeq witnessA is noncorrelated (all positive-lag correlations vanish)."
+    - name: "not_conjecture_1_1"
+      informal: "Konieczny's Conjecture 1.1 (arXiv:1905.03283v3) is false."

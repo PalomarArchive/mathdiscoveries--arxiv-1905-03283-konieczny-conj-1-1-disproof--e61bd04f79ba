@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "f80df2a849e5a3f8869f748eb9dc8671d2443f81832e3f37bf7963b57680e754",
+      "source_lines": 71,
+      "reader_sha256": "1b21473ce1b0cc0f0f37427d15dc253ae66337014a57c5dee194e67e41a049f6",
+      "reader_lines": 81,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "KoniecznyDisproof/fidelity.json",
+      "source_sha256": "b8c02536c26a261f3a88861e71e160281fa4f9b9a8933b134c0412963e61bf8a",
+      "source_lines": 200,
+      "reader_sha256": "8f4253e61f45a5cb35e876396d555088b922a7473f2fb9026d636e944f8062c6",
+      "reader_lines": 185,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "KoniecznyDisproof/receipt.json",
+      "source_sha256": "736f555b0c1edb737708957511b88f9bdaae37874f6858ac9d60d991898a0e21",
+      "source_lines": 1461,
+      "reader_sha256": "2342e935ace3e514028b585706403e8b2a72dfcb521d213f2bf29eb3375b20c4",
+      "reader_lines": 1281,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "799d5b9eb86eb949b0de4ade22b32c65f3bd21e16fae12b83184e57d8b3258eb",
+      "source_lines": 61,
+      "reader_sha256": "74ed376ff3cdcedee5707737e433744a76cf2f372ce1e3cfc98b073d185e8edd",
+      "reader_lines": 63,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "1f2bcc76237b8c27b3ae5271677d4cf3c9e3b91fd2741159da12535dbf862d91",
+      "source_lines": 171,
+      "reader_sha256": "1286e7e6b82a99b0e303784a08c1c2e3c6a61e87f2361ce241c3c2c58e8eb9f3",
+      "reader_lines": 170,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

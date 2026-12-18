@@ -1,0 +1,1281 @@
+{
+  "status": "PASS",
+  "verify_file": "KoniecznyDisproof/Verify.lean",
+  "print_axioms_statements": 10,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 68,
+      "kind": "nat_truncating_sub",
+      "declaration": "KoniecznyDisproof.ContainsAllOneStarOne",
+      "snippet": "∀ u : List ℕ, u.length = ℓ - 2 → (∀ d ∈ u, d < 2) →",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 53,
+      "kind": "division_operator",
+      "declaration": "KoniecznyDisproof.Noncorrelated",
+      "snippet": "(fun N : ℕ => (1 / (N : ℝ)) *",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 29,
+      "kind": "division_operator",
+      "declaration": "KoniecznyDisproof.bitsLE",
+      "snippet": "| fuel + 1, n => if n = 0 then [] else (n % 2) :: bitsLE fuel (n / 2)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 80,
+      "kind": "division_operator",
+      "declaration": "KoniecznyDisproof.epsBitVal",
+      "snippet": "((x / 8) % 2 + ((x / 16) % 2) * ((x / 4) % 2) * (1 - (x / 2) % 2)) % 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "KoniecznyDisproof.epsBitVal",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 80,
+      "kind": "nat_truncating_sub",
+      "declaration": "KoniecznyDisproof.epsBitVal",
+      "snippet": "((x / 8) % 2 + ((x / 16) % 2) * ((x / 4) % 2) * (1 - (x / 2) % 2)) % 2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 94,
+      "kind": "division_operator",
+      "declaration": "KoniecznyDisproof.limValInt",
+      "snippet": "if r % 2 = 0 then (epsInt (r / 2) + epsInt (r / 2 + 16)) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "KoniecznyDisproof.limValInt",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "KoniecznyDisproof.maxLen",
+      "details": [
+        "Finset.sup"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 42,
+      "kind": "nat_truncating_sub",
+      "declaration": "KoniecznyDisproof.patternCount",
+      "snippet": "factorCount v (List.replicate (v.length - 1) 0 ++ binExpansion n)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 134,
+      "kind": "division_operator",
+      "declaration": "KoniecznyDisproof.witnessA_resSum_tendsto",
+      "snippet": "(fun N : ℕ => (1 / (N : ℝ)) * resSum (patternSeq witnessA) m r N)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 10,
+    "exact_lean_claims": 10,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 10,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "KoniecznyDisproof",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "KoniecznyDisproof/Sanity.lean",
+  "source_files": 5,
+  "sources_sha256": "bcf90f70571d82ad51cbd1412d67a4b1c01160b37853e0e0a6efe6a4da75f350",
+  "per_file_sha256": {
+    "KoniecznyDisproof.lean": "69ec135b1232c4cf1bee270e4f2ebffea0d49d582c312e35f37449ffa2522a37",
+    "KoniecznyDisproof/Basic.lean": "e41343adcf425b0a07fc4c1c906b12e485c84330a72b8b202bc836a027185484",
+    "KoniecznyDisproof/Defs.lean": "04263bd9113a541edc1319c2b18d7bf08aa7b8ac07cc1c14f7b2623eeea484f5",
+    "KoniecznyDisproof/Sanity.lean": "2cd78317c6040bea4975d92e4524f82e7ffa53255f3996acffa82948cd47e270",
+    "KoniecznyDisproof/Verify.lean": "d84012acc7860712948512c3b194018aaa4f504db041b0dd6d3d117cb608a660"
+  },
+  "inputs_sha256": {
+    "KoniecznyDisproof/Verify.lean": "d84012acc7860712948512c3b194018aaa4f504db041b0dd6d3d117cb608a660",
+    "KoniecznyDisproof.lean": "69ec135b1232c4cf1bee270e4f2ebffea0d49d582c312e35f37449ffa2522a37",
+    "KoniecznyDisproof/Basic.lean": "e41343adcf425b0a07fc4c1c906b12e485c84330a72b8b202bc836a027185484",
+    "KoniecznyDisproof/Defs.lean": "04263bd9113a541edc1319c2b18d7bf08aa7b8ac07cc1c14f7b2623eeea484f5",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "dd0464f4a330c1fc0ca502ae38ec19515efc6e94f376768027741fc834c59d2b"
+  },
+  "per_file_code_signatures": {
+    "KoniecznyDisproof.lean": {
+      "code_sha256": "be8eea69cd425bbe7139e1133b466d1e45b5d100f98993e19e1329497fd9e1be",
+      "code_lines": 3,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "KoniecznyDisproof/Basic.lean": {
+      "code_sha256": "aa4a901c982254cb9ce308f61c1e867e028b6d9c4e84bb484d7fd8ec007c1fad",
+      "code_lines": 937,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          45,
+          false,
+          "mod_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "mod_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ],
+        [
+          906,
+          false,
+          "decl_doc"
+        ],
+        [
+          908,
+          false,
+          "decl_doc"
+        ],
+        [
+          910,
+          false,
+          "decl_doc"
+        ],
+        [
+          912,
+          false,
+          "decl_doc"
+        ],
+        [
+          914,
+          false,
+          "decl_doc"
+        ],
+        [
+          917,
+          false,
+          "decl_doc"
+        ],
+        [
+          920,
+          false,
+          "decl_doc"
+        ],
+        [
+          925,
+          false,
+          "decl_doc"
+        ],
+        [
+          928,
+          false,
+          "decl_doc"
+        ],
+        [
+          930,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "KoniecznyDisproof/Defs.lean": {
+      "code_sha256": "91f1105890d3326cbd4f39ae3e376f9d3c4f54d813514f579a239e3c78c91c49",
+      "code_lines": 54,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "KoniecznyDisproof/Sanity.lean": {
+      "code_sha256": "a1d8d9d6cd51a6babf492388925bbd4544229ea93a480780014615c1ef622727",
+      "code_lines": 117,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "KoniecznyDisproof/Verify.lean": {
+      "code_sha256": "0f83f236c16ae457c64cb9ef47dd7c60d5c735bfbe34cb0e5d6de7751e2cf183",
+      "code_lines": 12,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "dd0464f4a330c1fc0ca502ae38ec19515efc6e94f376768027741fc834c59d2b",
+    "lakefile.toml": "57852cf202ea0ceb764ed435abdc49fb38b1df9ebf285e2faab1f86f2e296593"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "KoniecznyDisproof.Sanity.sanity_pos_noncorrelated_zero",
+      "KoniecznyDisproof.Sanity.sanity_pos_epsBitVal_eight",
+      "KoniecznyDisproof.Sanity.sanity_neg_limValInt_four",
+      "KoniecznyDisproof.Sanity.sanity_pos_limVal_zero",
+      "KoniecznyDisproof.Sanity.sanity_neg_binExpansion_six",
+      "KoniecznyDisproof.Sanity.sanity_neg_witnessA_not_mem",
+      "KoniecznyDisproof.Sanity.sanity_pos_resSum_zero_len",
+      "KoniecznyDisproof.Sanity.sanity_pos_witnessA_mem",
+      "KoniecznyDisproof.Sanity.witnessA_beginsEndsWithOne_nonvacuous",
+      "KoniecznyDisproof.Sanity.sanity_pos_binExpansion_six",
+      "KoniecznyDisproof.Sanity.patternSeq_witnessA_odd_nonvacuous",
+      "KoniecznyDisproof.Sanity.sanity_neg_limVal_four",
+      "KoniecznyDisproof.Sanity.sanity_pos_patternCount_zeroPad",
+      "KoniecznyDisproof.Sanity.sanity_neg_eps_eight",
+      "KoniecznyDisproof.Sanity.sanity_pos_limValInt_zero",
+      "KoniecznyDisproof.Sanity.sanity_pos_epsInt_zero",
+      "KoniecznyDisproof.Sanity.sanity_neg_patternSeq_singleton",
+      "KoniecznyDisproof.Sanity.sanity_neg_patternCount_zeroPad",
+      "KoniecznyDisproof.Sanity.sanity_neg_maxLen_rudinShapiro",
+      "KoniecznyDisproof.Sanity.sanity_pos_maxLen_rudinShapiro",
+      "KoniecznyDisproof.Sanity.sanity_pos_eps_zero",
+      "KoniecznyDisproof.Sanity.sanity_neg_bitsLE_six",
+      "KoniecznyDisproof.Sanity.patternSeq_witnessA_even_nonvacuous",
+      "KoniecznyDisproof.Sanity.limVal_sum_zero_nonvacuous",
+      "KoniecznyDisproof.Sanity.sanity_pos_beginsEndsWithOne_rudinShapiro",
+      "KoniecznyDisproof.Sanity.sanity_neg_beginsEndsWithOne_endsZero",
+      "KoniecznyDisproof.Sanity.sanity_neg_noncorrelated_empty",
+      "KoniecznyDisproof.Sanity.sanity_pos_containsAll_rudinShapiro",
+      "KoniecznyDisproof.Sanity.sanity_neg_epsInt_eight",
+      "KoniecznyDisproof.Sanity.sanity_neg_containsAll_missing",
+      "KoniecznyDisproof.Sanity.sanity_pos_bitsLE_six",
+      "KoniecznyDisproof.Sanity.sanity_neg_resSum_one_len",
+      "KoniecznyDisproof.Sanity.sanity_neg_factorCount_overlap",
+      "KoniecznyDisproof.Sanity.witnessA_resSum_tendsto_nonvacuous",
+      "KoniecznyDisproof.Sanity.sanity_pos_factorCount_overlap",
+      "KoniecznyDisproof.Sanity.sanity_neg_epsBitVal_zero",
+      "KoniecznyDisproof.Sanity.witnessA_noncorrelated_nonvacuous",
+      "KoniecznyDisproof.Sanity.sanity_pos_patternSeq_empty"
+    ],
+    "nonvacuous_witnesses": 4,
+    "positive_tests": 16,
+    "negative_tests": 16,
+    "errors": []
+  },
+  "declarations_verified": 10,
+  "axioms_stdout_sha256": "a972cab815259d5d2f395d85d582c358ce5c891c40456a894c25f0a7503e746e",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "KoniecznyDisproof.witnessA_card": "Eq KoniecznyDisproof.witnessA.card 12",
+      "KoniecznyDisproof.witnessA_beginsEndsWithOne": "KoniecznyDisproof.BeginsEndsWithOne KoniecznyDisproof.witnessA",
+      "KoniecznyDisproof.witnessA_maxLen": "Eq (KoniecznyDisproof.maxLen KoniecznyDisproof.witnessA) 6",
+      "KoniecznyDisproof.witnessA_not_containsAll": "Not (KoniecznyDisproof.ContainsAllOneStarOne KoniecznyDisproof.witnessA 6)",
+      "KoniecznyDisproof.patternSeq_witnessA_even": "∀ (n : Nat),   Eq (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA (instHMul.hMul 2 n))     (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA n)",
+      "KoniecznyDisproof.patternSeq_witnessA_odd": "∀ (n : Nat),   Eq (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA (instHAdd.hAdd (instHMul.hMul 2 n) 1))     (instHMul.hMul (KoniecznyDisproof.eps n) (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA n))",
+      "KoniecznyDisproof.witnessA_resSum_tendsto": "∀ (m r : Nat),   instLTNat.lt r 32 →     Filter.Tendsto       (fun N =>         instHMul.hMul (instHDiv.hDiv 1 N.cast)           (KoniecznyDisproof.resSum (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA) m r N))       Filter.atTop (nhds (KoniecznyDisproof.limVal m r))",
+      "KoniecznyDisproof.limVal_sum_zero": "∀ (m : Nat), instLENat.le 1 m → Eq ((Finset.range 32).sum fun r => KoniecznyDisproof.limVal m r) 0",
+      "KoniecznyDisproof.witnessA_noncorrelated": "KoniecznyDisproof.Noncorrelated (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA)",
+      "KoniecznyDisproof.not_conjecture_1_1": "Not   (∀ (A : Finset (List Nat)),     KoniecznyDisproof.BeginsEndsWithOne A →       KoniecznyDisproof.Noncorrelated (KoniecznyDisproof.patternSeq A) →         And (instLENat.le 2 (KoniecznyDisproof.maxLen A))           (KoniecznyDisproof.ContainsAllOneStarOne A (KoniecznyDisproof.maxLen A)))"
+    },
+    "verify_axiom_queries_count": 10,
+    "trusted_definition_surface": [
+      "KoniecznyDisproof.BeginsEndsWithOne (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.ContainsAllOneStarOne (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.Noncorrelated (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.binExpansion (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.bitsLE (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.bitsLE._f (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.bitsLE.match_1 (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.eps (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.epsBitVal (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.epsInt (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.factorCount (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.limVal (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.limValInt (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.limValInt.match_1 (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.maxLen (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.patternCount (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.patternSeq (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.resSum (KoniecznyDisproof.Defs)",
+      "KoniecznyDisproof.witnessA (KoniecznyDisproof.Defs)"
+    ],
+    "custom_definition_count": 19,
+    "spec_comparator_checked": 29,
+    "spec_comparator_theorems_checked": 10,
+    "spec_comparator_definitions_checked": 19,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "KoniecznyDisproof.witnessA_card": "KoniecznyDisproof.witnessA.card = 12",
+      "KoniecznyDisproof.witnessA_beginsEndsWithOne": "KoniecznyDisproof.BeginsEndsWithOne KoniecznyDisproof.witnessA",
+      "KoniecznyDisproof.witnessA_maxLen": "KoniecznyDisproof.maxLen KoniecznyDisproof.witnessA = 6",
+      "KoniecznyDisproof.witnessA_not_containsAll": "¬KoniecznyDisproof.ContainsAllOneStarOne KoniecznyDisproof.witnessA 6",
+      "KoniecznyDisproof.patternSeq_witnessA_even": "∀ (n : ℕ), KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA (2 * n) = KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA n",
+      "KoniecznyDisproof.patternSeq_witnessA_odd": "∀ (n : ℕ), KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA (2 * n + 1) = KoniecznyDisproof.eps n * KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA n",
+      "KoniecznyDisproof.witnessA_resSum_tendsto": "∀ (m r : ℕ), r < 32 → Filter.Tendsto (fun (N : ℕ) => 1 / ↑N * KoniecznyDisproof.resSum (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA) m r N) Filter.atTop (nhds (KoniecznyDisproof.limVal m r))",
+      "KoniecznyDisproof.limVal_sum_zero": "∀ (m : ℕ), 1 ≤ m → ∑ r ∈ Finset.range 32, KoniecznyDisproof.limVal m r = 0",
+      "KoniecznyDisproof.witnessA_noncorrelated": "KoniecznyDisproof.Noncorrelated (KoniecznyDisproof.patternSeq KoniecznyDisproof.witnessA)",
+      "KoniecznyDisproof.not_conjecture_1_1": "¬∀ (A : Finset (List ℕ)), KoniecznyDisproof.BeginsEndsWithOne A → KoniecznyDisproof.Noncorrelated (KoniecznyDisproof.patternSeq A) → 2 ≤ KoniecznyDisproof.maxLen A ∧ KoniecznyDisproof.ContainsAllOneStarOne A (KoniecznyDisproof.maxLen A)"
+    },
+    "statement_sha256": {
+      "KoniecznyDisproof.witnessA_card": "da1922e15bff296af4ce9a977c733f5e492a2480d59675f8033aac9e187a9bb7",
+      "KoniecznyDisproof.witnessA_beginsEndsWithOne": "3932a38a42ccfdae35efde27668e7b7ed40d49018e883472eb7f82d3240603a9",
+      "KoniecznyDisproof.witnessA_maxLen": "8807ed75bfaf537e1d93e8f93ac20e11d4bf85aebb59b71f6fe9e33360c8486d",
+      "KoniecznyDisproof.witnessA_not_containsAll": "ca41bc975d006706a544a25cd0e6e8a88a6e5b6c6424159e302365c3e43b251c",
+      "KoniecznyDisproof.patternSeq_witnessA_even": "4c25187b7905964ab344ead7c376a6bb5eb9ceeba921a43be556ec126170880b",
+      "KoniecznyDisproof.patternSeq_witnessA_odd": "e21923d291dfdcc68cb0bec7ed09c46c80789dafc0f319fac240708279aff78b",
+      "KoniecznyDisproof.witnessA_resSum_tendsto": "bc6a704288a5edd51d3c99967bde8213144f991be1989c2bddb0cf3a993d6a73",
+      "KoniecznyDisproof.limVal_sum_zero": "a19354cb57e2d1e012c8bbce79d7802e13987c5717a5c836fa1c8deb11b82f95",
+      "KoniecznyDisproof.witnessA_noncorrelated": "0609e1793a1b40bc092ad532baefa1d9450b62eb137d35c557233694c4940d3c",
+      "KoniecznyDisproof.not_conjecture_1_1": "749b298b04e7cdd25964900a6ec844df3eab804f4f916079b3093c55b6bbdf08"
+    },
+    "binders": {
+      "KoniecznyDisproof.witnessA_card": 0,
+      "KoniecznyDisproof.witnessA_beginsEndsWithOne": 2,
+      "KoniecznyDisproof.witnessA_maxLen": 0,
+      "KoniecznyDisproof.witnessA_not_containsAll": 0,
+      "KoniecznyDisproof.patternSeq_witnessA_even": 1,
+      "KoniecznyDisproof.patternSeq_witnessA_odd": 1,
+      "KoniecznyDisproof.witnessA_resSum_tendsto": 3,
+      "KoniecznyDisproof.limVal_sum_zero": 2,
+      "KoniecznyDisproof.witnessA_noncorrelated": 2,
+      "KoniecznyDisproof.not_conjecture_1_1": 0
+    },
+    "witness_coverage": {
+      "KoniecznyDisproof.witnessA_card": "inapplicable",
+      "KoniecznyDisproof.witnessA_beginsEndsWithOne": "required",
+      "KoniecznyDisproof.witnessA_maxLen": "inapplicable",
+      "KoniecznyDisproof.witnessA_not_containsAll": "inapplicable",
+      "KoniecznyDisproof.patternSeq_witnessA_even": "inapplicable",
+      "KoniecznyDisproof.patternSeq_witnessA_odd": "inapplicable",
+      "KoniecznyDisproof.witnessA_resSum_tendsto": "required",
+      "KoniecznyDisproof.limVal_sum_zero": "required",
+      "KoniecznyDisproof.witnessA_noncorrelated": "required",
+      "KoniecznyDisproof.not_conjecture_1_1": "inapplicable"
+    },
+    "nonvacuity": {
+      "KoniecznyDisproof.witnessA_card": "True",
+      "KoniecznyDisproof.witnessA_beginsEndsWithOne": "∃ (v : List ℕ) (_ : v ∈ KoniecznyDisproof.witnessA), True",
+      "KoniecznyDisproof.witnessA_maxLen": "True",
+      "KoniecznyDisproof.witnessA_not_containsAll": "True",
+      "KoniecznyDisproof.patternSeq_witnessA_even": "∃ (n : ℕ), True",
+      "KoniecznyDisproof.patternSeq_witnessA_odd": "∃ (n : ℕ), True",
+      "KoniecznyDisproof.witnessA_resSum_tendsto": "∃ (m : ℕ) (r : ℕ) (_ : r < 32), True",
+      "KoniecznyDisproof.limVal_sum_zero": "∃ (m : ℕ) (_ : 1 ≤ m), True",
+      "KoniecznyDisproof.witnessA_noncorrelated": "∃ (m : ℕ) (_ : 1 ≤ m), True",
+      "KoniecznyDisproof.not_conjecture_1_1": "True"
+    },
+    "witnesses": {
+      "KoniecznyDisproof.limVal_sum_zero": [
+        "KoniecznyDisproof.Sanity.limVal_sum_zero_nonvacuous",
+        "KoniecznyDisproof.Sanity.witnessA_noncorrelated_nonvacuous"
+      ],
+      "KoniecznyDisproof.not_conjecture_1_1": [],
+      "KoniecznyDisproof.patternSeq_witnessA_even": [],
+      "KoniecznyDisproof.patternSeq_witnessA_odd": [],
+      "KoniecznyDisproof.witnessA_beginsEndsWithOne": [
+        "KoniecznyDisproof.Sanity.witnessA_beginsEndsWithOne_nonvacuous"
+      ],
+      "KoniecznyDisproof.witnessA_card": [],
+      "KoniecznyDisproof.witnessA_maxLen": [],
+      "KoniecznyDisproof.witnessA_noncorrelated": [
+        "KoniecznyDisproof.Sanity.limVal_sum_zero_nonvacuous",
+        "KoniecznyDisproof.Sanity.witnessA_noncorrelated_nonvacuous"
+      ],
+      "KoniecznyDisproof.witnessA_not_containsAll": [],
+      "KoniecznyDisproof.witnessA_resSum_tendsto": [
+        "KoniecznyDisproof.Sanity.witnessA_resSum_tendsto_nonvacuous"
+      ]
+    },
+    "surface": [
+      "KoniecznyDisproof.witnessA",
+      "KoniecznyDisproof.BeginsEndsWithOne",
+      "KoniecznyDisproof.maxLen",
+      "KoniecznyDisproof.ContainsAllOneStarOne",
+      "KoniecznyDisproof.patternSeq",
+      "KoniecznyDisproof.patternCount",
+      "KoniecznyDisproof.binExpansion",
+      "KoniecznyDisproof.bitsLE",
+      "KoniecznyDisproof.factorCount",
+      "KoniecznyDisproof.eps",
+      "KoniecznyDisproof.epsInt",
+      "KoniecznyDisproof.epsBitVal",
+      "KoniecznyDisproof.limVal",
+      "KoniecznyDisproof.limValInt",
+      "KoniecznyDisproof.resSum",
+      "KoniecznyDisproof.Noncorrelated"
+    ],
+    "domain_model_surface": [
+      "KoniecznyDisproof.witnessA",
+      "KoniecznyDisproof.BeginsEndsWithOne",
+      "KoniecznyDisproof.maxLen",
+      "KoniecznyDisproof.ContainsAllOneStarOne",
+      "KoniecznyDisproof.patternSeq",
+      "KoniecznyDisproof.patternCount",
+      "KoniecznyDisproof.binExpansion",
+      "KoniecznyDisproof.bitsLE",
+      "KoniecznyDisproof.factorCount",
+      "KoniecznyDisproof.eps",
+      "KoniecznyDisproof.epsInt",
+      "KoniecznyDisproof.epsBitVal",
+      "KoniecznyDisproof.limVal",
+      "KoniecznyDisproof.limValInt",
+      "KoniecznyDisproof.resSum",
+      "KoniecznyDisproof.Noncorrelated"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "KoniecznyDisproof.ContainsAllOneStarOne",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "KoniecznyDisproof.Noncorrelated",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "KoniecznyDisproof.epsBitVal",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "KoniecznyDisproof.epsBitVal",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "KoniecznyDisproof.epsBitVal",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "KoniecznyDisproof.limValInt",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Int",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "KoniecznyDisproof.limValInt",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "KoniecznyDisproof.maxLen",
+        "details": [
+          "Finset.sup"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "KoniecznyDisproof.patternCount",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "KoniecznyDisproof.witnessA_resSum_tendsto",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.Noncorrelated"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_noncorrelated_zero",
+        "statement": "KoniecznyDisproof.Noncorrelated fun (x : ℕ) => 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.epsBitVal"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_epsBitVal_eight",
+        "statement": "KoniecznyDisproof.epsBitVal 8 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.limValInt"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_limValInt_four",
+        "statement": "KoniecznyDisproof.limValInt 4 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.limVal"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_limVal_zero",
+        "statement": "KoniecznyDisproof.limVal 0 0 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.binExpansion"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_binExpansion_six",
+        "statement": "KoniecznyDisproof.binExpansion 6 ≠ [0, 1, 1]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.witnessA"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_witnessA_not_mem",
+        "statement": "[1, 0, 0, 0, 0, 1] ∉ KoniecznyDisproof.witnessA"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.resSum"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_resSum_zero_len",
+        "statement": "KoniecznyDisproof.resSum (fun (x : ℕ) => 1) 0 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.witnessA"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_witnessA_mem",
+        "statement": "[1, 0, 1, 0, 0, 1] ∈ KoniecznyDisproof.witnessA"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.witnessA"
+        ],
+        "name": "KoniecznyDisproof.Sanity.witnessA_beginsEndsWithOne_nonvacuous",
+        "statement": "∃ (v : List ℕ) (_ : v ∈ KoniecznyDisproof.witnessA), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.binExpansion"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_binExpansion_six",
+        "statement": "KoniecznyDisproof.binExpansion 6 = [1, 1, 0]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "KoniecznyDisproof.Sanity.patternSeq_witnessA_odd_nonvacuous",
+        "statement": "∃ (_n : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.limVal"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_limVal_four",
+        "statement": "KoniecznyDisproof.limVal 4 0 ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.patternCount"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_patternCount_zeroPad",
+        "statement": "KoniecznyDisproof.patternCount [0, 1] 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.eps"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_eps_eight",
+        "statement": "KoniecznyDisproof.eps 8 ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.limValInt"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_limValInt_zero",
+        "statement": "KoniecznyDisproof.limValInt 0 0 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.epsInt"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_epsInt_zero",
+        "statement": "KoniecznyDisproof.epsInt 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.patternSeq"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_patternSeq_singleton",
+        "statement": "KoniecznyDisproof.patternSeq {[1]} 1 ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.patternCount"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_patternCount_zeroPad",
+        "statement": "KoniecznyDisproof.patternCount [0, 1] 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.maxLen"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_maxLen_rudinShapiro",
+        "statement": "KoniecznyDisproof.maxLen {[1, 1]} ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.maxLen"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_maxLen_rudinShapiro",
+        "statement": "KoniecznyDisproof.maxLen {[1, 1]} = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.eps"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_eps_zero",
+        "statement": "KoniecznyDisproof.eps 0 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.bitsLE"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_bitsLE_six",
+        "statement": "KoniecznyDisproof.bitsLE 6 6 ≠ [1, 1, 0]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "KoniecznyDisproof.Sanity.patternSeq_witnessA_even_nonvacuous",
+        "statement": "∃ (_n : ℕ), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "KoniecznyDisproof.Sanity.limVal_sum_zero_nonvacuous",
+        "statement": "∃ (m : ℕ) (_ : 1 ≤ m), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.BeginsEndsWithOne"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_beginsEndsWithOne_rudinShapiro",
+        "statement": "KoniecznyDisproof.BeginsEndsWithOne {[1, 1]}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.BeginsEndsWithOne"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_beginsEndsWithOne_endsZero",
+        "statement": "¬KoniecznyDisproof.BeginsEndsWithOne {[1, 0]}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.Noncorrelated",
+          "KoniecznyDisproof.patternSeq"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_noncorrelated_empty",
+        "statement": "¬KoniecznyDisproof.Noncorrelated (KoniecznyDisproof.patternSeq ∅)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.ContainsAllOneStarOne"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_containsAll_rudinShapiro",
+        "statement": "KoniecznyDisproof.ContainsAllOneStarOne {[1, 1]} 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.epsInt"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_epsInt_eight",
+        "statement": "KoniecznyDisproof.epsInt 8 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.ContainsAllOneStarOne"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_containsAll_missing",
+        "statement": "¬KoniecznyDisproof.ContainsAllOneStarOne {[1, 0, 1]} 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.bitsLE"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_bitsLE_six",
+        "statement": "KoniecznyDisproof.bitsLE 6 6 = [0, 1, 1]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.resSum"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_resSum_one_len",
+        "statement": "KoniecznyDisproof.resSum (fun (x : ℕ) => 1) 0 0 1 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.factorCount"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_factorCount_overlap",
+        "statement": "KoniecznyDisproof.factorCount [1, 1] [1, 1, 1] ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "KoniecznyDisproof.Sanity.witnessA_resSum_tendsto_nonvacuous",
+        "statement": "∃ (_m : ℕ) (r : ℕ) (_ : r < 32), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.factorCount"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_factorCount_overlap",
+        "statement": "KoniecznyDisproof.factorCount [1, 1] [1, 1, 1] = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "KoniecznyDisproof.epsBitVal"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_neg_epsBitVal_zero",
+        "statement": "KoniecznyDisproof.epsBitVal 0 ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "KoniecznyDisproof.Sanity.witnessA_noncorrelated_nonvacuous",
+        "statement": "∃ (m : ℕ) (_ : 1 ≤ m), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "KoniecznyDisproof.patternSeq"
+        ],
+        "name": "KoniecznyDisproof.Sanity.sanity_pos_patternSeq_empty",
+        "statement": "KoniecznyDisproof.patternSeq ∅ 5 = 1"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "KoniecznyDisproof.Sanity.sanity_pos_beginsEndsWithOne_rudinShapiro",
+        "KoniecznyDisproof.Sanity.sanity_pos_binExpansion_six",
+        "KoniecznyDisproof.Sanity.sanity_pos_bitsLE_six",
+        "KoniecznyDisproof.Sanity.sanity_pos_containsAll_rudinShapiro",
+        "KoniecznyDisproof.Sanity.sanity_pos_epsBitVal_eight",
+        "KoniecznyDisproof.Sanity.sanity_pos_epsInt_zero",
+        "KoniecznyDisproof.Sanity.sanity_pos_eps_zero",
+        "KoniecznyDisproof.Sanity.sanity_pos_factorCount_overlap",
+        "KoniecznyDisproof.Sanity.sanity_pos_limValInt_zero",
+        "KoniecznyDisproof.Sanity.sanity_pos_limVal_zero",
+        "KoniecznyDisproof.Sanity.sanity_pos_maxLen_rudinShapiro",
+        "KoniecznyDisproof.Sanity.sanity_pos_noncorrelated_zero",
+        "KoniecznyDisproof.Sanity.sanity_pos_patternCount_zeroPad",
+        "KoniecznyDisproof.Sanity.sanity_pos_patternSeq_empty",
+        "KoniecznyDisproof.Sanity.sanity_pos_resSum_zero_len",
+        "KoniecznyDisproof.Sanity.sanity_pos_witnessA_mem"
+      ],
+      "negative": [
+        "KoniecznyDisproof.Sanity.sanity_neg_beginsEndsWithOne_endsZero",
+        "KoniecznyDisproof.Sanity.sanity_neg_binExpansion_six",
+        "KoniecznyDisproof.Sanity.sanity_neg_bitsLE_six",
+        "KoniecznyDisproof.Sanity.sanity_neg_containsAll_missing",
+        "KoniecznyDisproof.Sanity.sanity_neg_epsBitVal_zero",
+        "KoniecznyDisproof.Sanity.sanity_neg_epsInt_eight",
+        "KoniecznyDisproof.Sanity.sanity_neg_eps_eight",
+        "KoniecznyDisproof.Sanity.sanity_neg_factorCount_overlap",
+        "KoniecznyDisproof.Sanity.sanity_neg_limValInt_four",
+        "KoniecznyDisproof.Sanity.sanity_neg_limVal_four",
+        "KoniecznyDisproof.Sanity.sanity_neg_maxLen_rudinShapiro",
+        "KoniecznyDisproof.Sanity.sanity_neg_noncorrelated_empty",
+        "KoniecznyDisproof.Sanity.sanity_neg_patternCount_zeroPad",
+        "KoniecznyDisproof.Sanity.sanity_neg_patternSeq_singleton",
+        "KoniecznyDisproof.Sanity.sanity_neg_resSum_one_len",
+        "KoniecznyDisproof.Sanity.sanity_neg_witnessA_not_mem"
+      ]
+    }
+  }
+}
