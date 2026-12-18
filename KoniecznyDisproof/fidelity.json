@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "KoniecznyDisproof",
   "spec_module": "Challenge",
-  "sources_sha256": "bcf90f70571d82ad51cbd1412d67a4b1c01160b37853e0e0a6efe6a4da75f350",
+  "sources_sha256": "327e843620ad05c083cb12a3173ae0f24454bdbd36cf6ff00257a66e243fd11a",
   "spec_sha256": "e8180e9005867f97f44ae17c16ba89339a9ecd12dd8118c897a97c507fb317c3",
   "scope": {
     "axiom_reports": 10,
@@ -181,5 +181,6 @@
       "kind": "division_operator",
       "justification": "For fixed m and r < 32, resSum has N terms from Finset.range N. The typed factor is 1 / (↑N : ℝ), so for N ≥ 1 each sum is divided by its positive term count in ℝ. At N = 0 the reciprocal and sum are zero. Filter.atTop eventually excludes that input, leaving the limit at nhds (limVal m r) unchanged."
     }
-  ]
+  ],
+  "shipped_source_files": 5
 }

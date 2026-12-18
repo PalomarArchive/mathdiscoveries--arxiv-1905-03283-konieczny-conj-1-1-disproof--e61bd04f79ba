@@ -10,8 +10,8 @@ public import KoniecznyDisproof
 /-!
 # Axiom Verification (`KoniecznyDisproof.Verify`)
 
-Audits every public proved theorem in `KoniecznyDisproof` (all 10 compared declarations
-matching `Challenge.lean`) via `#print axioms`, verifying only the standard axioms
+Runs `#print axioms` on the 10 compared theorems in `KoniecznyDisproof`
+(matching `Challenge.lean` and `comparator.json`), verifying only the standard axioms
 `{propext, Classical.choice, Quot.sound}` with zero `sorry` and zero `native_decide`.
 -/
 

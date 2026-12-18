@@ -11,18 +11,35 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "KoniecznyDisproof/Verify.lean",
+      "source_sha256": "35fcd98d3efbe9ec1a7e089badb5fb11e9f976e058b14a857dd33bfe0411a8a1",
+      "source_lines": 27,
+      "reader_sha256": "35fcd98d3efbe9ec1a7e089badb5fb11e9f976e058b14a857dd33bfe0411a8a1",
+      "reader_lines": 27,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d84012acc7860712948512c3b194018aaa4f504db041b0dd6d3d117cb608a660",
+      "dossier_code_sha256": "0f83f236c16ae457c64cb9ef47dd7c60d5c735bfbe34cb0e5d6de7751e2cf183",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "KoniecznyDisproof/fidelity.json",
       "source_sha256": "b8c02536c26a261f3a88861e71e160281fa4f9b9a8933b134c0412963e61bf8a",
       "source_lines": 200,
-      "reader_sha256": "8f4253e61f45a5cb35e876396d555088b922a7473f2fb9026d636e944f8062c6",
-      "reader_lines": 185,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "4274d1c57f4a1efd546cdabc16e96728166407898dd01375d56d2e6bee89732b",
+      "reader_lines": 186,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "KoniecznyDisproof/receipt.json",
-      "source_sha256": "736f555b0c1edb737708957511b88f9bdaae37874f6858ac9d60d991898a0e21",
-      "source_lines": 1461,
-      "reader_sha256": "2342e935ace3e514028b585706403e8b2a72dfcb521d213f2bf29eb3375b20c4",
+      "source_sha256": "0e69ff983735f354b587ed03e21c3b0568012c595342767f7428dbb994c99863",
+      "source_lines": 1471,
+      "reader_sha256": "2090cd83e462a4396bc86f51e9fb1e8381c5201352334df8aa5ea526d995c2cc",
       "reader_lines": 1281,
       "summary": "standalone reader metadata export"
     },
