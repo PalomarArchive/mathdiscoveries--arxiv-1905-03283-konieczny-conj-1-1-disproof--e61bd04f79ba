@@ -22,6 +22,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25407248",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/arxiv-1905-03283-konieczny-conj-1-1-disproof",
       "relation": "isSupplementTo",
       "resource_type": "other"
